@@ -1,0 +1,45 @@
+edition: 3.0.0
+name: edu-site
+access: default
+
+vars:
+  region: cn-hangzhou
+
+resources:
+  edu-site:
+    component: fc3
+    props:
+      region: ${vars.region}
+      functionName: edu-site
+      description: 英语口语互动阅读平台
+      runtime: custom.debian10
+      cpu: 0.5
+      memorySize: 512
+      diskSize: 512
+      timeout: 60
+      logConfig: project-auto
+      instanceConcurrency: 10
+      environmentVariables:
+        XUNFEI_APP_ID: e915e72e
+        XUNFEI_API_SECRET: NzlmNWViOWE4MmFmNjRkZGFjYjM1M2Y2
+        XUNFEI_API_KEY: 9f2270bb01ab960ecd709750748c5651
+        PORT: "9000"
+      customRuntimeConfig:
+        command:
+          - bash
+          - /code/bootstrap
+        port: 9000
+      code: ./fc-deploy
+      triggers:
+        - triggerName: httpTrigger
+          triggerType: http
+          triggerConfig:
+            authType: anonymous
+            methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - HEAD
+              - OPTIONS
